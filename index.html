@@ -30,7 +30,7 @@ body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--f-body);paddin
 header{padding-block:40px 28px;border-bottom:2px solid var(--ink);display:grid;gap:18px}
 .eyebrow{font:13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1{font:700 clamp(34px,6vw,58px)/1.05 var(--f-display);margin:0;text-wrap:balance}
-.lede{max-width:64ch;margin:0;font-size:17px}
+.lede{max-width:none;margin:0;font-size:17px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .meta{font:13px var(--f-mono);color:var(--muted)}
 .meta a{color:var(--accent)}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;font:14px var(--f-mono);color:var(--muted)}
@@ -64,25 +64,27 @@ ul.tree ul>li:has(~li.ln)::after{bottom:0}
 ul.tree ul>li.ln::after{height:28px}
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
-.node{display:inline-grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:6px 10px 7px;border:1px solid transparent;border-radius:4px;max-width:100%}
+.node{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;padding:8px 10px;border:1px solid transparent;border-radius:6px;max-width:100%}
+.node.fx{display:block;padding-top:0;padding-left:32px}
+.body{display:block;min-width:0;overflow-wrap:anywhere}
 summary .node{border-color:var(--rule);background:var(--paper)}
-li.ln>.node,li.ln>details>summary .node{background:var(--line-bg);border-color:var(--line);border-left-width:4px}
-li.ln>.node .nm,li.ln>details>summary .node .nm{color:var(--line)}
-li.target>.node{box-shadow:0 0 0 3px var(--line-bg),0 0 0 4px var(--line)}
-.tw{font:12px var(--f-mono);color:var(--muted);width:12px;display:inline-block}
+li.ln>.node:not(.fx),li.ln>details>summary .node{background:var(--line-bg);border-color:var(--line);border-left-width:4px}
+li.ln>.node:not(.fx) .nm,li.ln>details>summary .node .nm{color:var(--line)}
+li.target>.node:not(.fx){box-shadow:0 0 0 3px var(--line-bg),0 0 0 4px var(--line)}
+.tw{font:12px var(--f-mono);color:var(--muted);width:12px;display:inline-block;margin-top:6px}
 details[open]>summary .tw::before{content:"−"} details:not([open])>summary .tw::before{content:"+"}
 .leaf .tw::before{content:"·"}
 .nm{font-weight:700}
 .gen-1 .nm,.gen-2 .nm,.gen-3 .nm,.gen-4 .nm{font-family:var(--f-display);font-size:18px;font-weight:700}
 .grp .nm{font-weight:400;color:var(--muted);font-style:italic}
 .yrs{font:13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;margin-left:6px}
-.info{grid-column:2;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.info{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:2px}
 .info .sp{color:var(--ink)}
-.note{grid-column:2;font-size:14px;max-width:70ch}
-.src{grid-column:2;font:12px var(--f-mono);display:flex;flex-wrap:wrap;gap:4px 12px}
+.note{display:block;font-size:14.5px;line-height:1.5;max-width:72ch;margin-top:4px}
+.src{font:12px var(--f-mono);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
 .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
 .src a:hover{border-bottom-color:var(--accent)}
-details.refs{grid-column:2}
+details.refs{margin-top:4px}
 details.refs>summary{font:12px var(--f-mono);color:var(--accent);cursor:pointer;list-style:none;padding:2px 0}
 details.refs>summary::before{content:"▸ "}details.refs[open]>summary::before{content:"▾ "}
 ol.facts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;max-width:74ch}
@@ -91,7 +93,7 @@ ol.facts .fy{font:700 12px/1 var(--f-body);color:var(--ink);background:var(--rul
 ol.facts .src{margin-top:2px}
 ol.facts b{font-weight:700}
 .kinp{display:inline-block;font:700 11.5px/1.35 var(--f-body);color:var(--line);background:var(--line-bg);border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
-.hit>.node,.hit>details>summary .node{outline:2px solid var(--accent);background:var(--accent-soft)}
+.hit>.node:not(.fx),.hit>details>summary .node{outline:2px solid var(--accent);background:var(--accent-soft)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--sheet);border:1px solid var(--rule);padding:16px}
 .card h3{font:700 18px var(--f-display);margin:0 0 6px}
@@ -112,10 +114,12 @@ ol.facts b{font-weight:700}
 .mt-ev span::before{content:"▼ ";color:var(--line)}
 .mt-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:12px var(--f-mono);color:var(--muted)}
 .mt-legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
-footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font:13px var(--f-mono);color:var(--muted)}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font:13px var(--f-mono);color:var(--muted);text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.wrap>footer{display:block;width:100%;text-align:justify}
 footer a{color:var(--accent)}
 @media (max-width:520px){.tools{margin-left:0}input{width:100%}}
-@media (prefers-reduced-motion:no-preference){.hit>.node,.hit>details>summary .node{transition:background .2s}}
+@media (max-width:600px){ul.tree ul{margin-left:6px;padding-left:10px}ul.tree ul>li::before{left:-10px;width:9px}ul.tree ul>li:has(~li.ln)::after,ul.tree ul>li.ln::after{left:-11px}.treebox{padding:10px 6px 10px 4px}.node{padding:6px;gap:2px 5px}.node.fx{padding-left:22px}.yrs{display:block;margin:0}}
+@media (prefers-reduced-motion:no-preference){.hit>.node:not(.fx),.hit>details>summary .node{transition:background .2s}}
 /* Revision table */
 .revbox{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet);margin-top:12px}
 table.rev{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
@@ -222,12 +226,11 @@ function srcLinks(ks){
   }).join('');
 }
 // «Имя Отчество Фамилия (родство)» в тексте факта → имя жирным, родство плашкой
-const kinText=t=>esc(t).replace(/((?:[А-ЯЁ][а-яё]+ ){2}[А-ЯЁ][а-яё]+) \(([^()]*(?:дяд|тёт|брат|сестр|родств|родня|крестн)[^()]*)\)/g,'<b>$1</b> <span class="kinp">$2</span>');
+const kinText=t=>esc(t).replace(/((?:[А-ЯЁ][а-яё]+ ){1,2}[А-ЯЁ][а-яё]+) \(([^()]*(?:дяд|тёт|брат|сестр|родств|родня|крестн|муж |жена|племян|дед|свёкр|невестк)[^()]*)\)/g,'<b>$1</b> <span class="kinp">$2</span>');
 function plural(n){const a=n%10,b=n%100;if(a===1&&b!==11)return'ребёнок';if(a>=2&&a<=4&&(b<10||b>=20))return'ребёнка';return'детей'}
 function nodeHTML(n,kids){
-  if(n.g) return `<span class="tw" aria-hidden="true"></span><span><span class="nm">${esc(n.g)}</span></span>${n.s?`<span class="src">${srcLinks(n.s)}</span>`:''}`;
+  if(n.g) return `<span class="tw" aria-hidden="true"></span><span class="body"><span class="nm">${esc(n.g)}</span>${n.s?`<span class="src">${srcLinks(n.s)}</span>`:''}</span>`;
   const p=P[n.id];
-  let h=`<span class="tw" aria-hidden="true"></span><span><span class="nm">${esc(p.n)}</span>${p.y?`<span class="yrs">${esc(p.y)}</span>`:''}</span>`;
   const info=[];
   if(p.line)info.push(`<span class="pill p-line">${p.target?'Стефан':'линия Стефана'}</span>`);
   info.push(p.hyp?'<span class="pill p-hyp">гипотеза</span>':'<span class="pill p-known">по документам</span>');
@@ -235,11 +238,15 @@ function nodeHTML(n,kids){
   if(sp.length)info.push(`<span>∞ ${sp.map(s=>`<span class="sp">${esc(P[s].n)}</span>${P[s].y?` <span class="yrs">${esc(P[s].y)}</span>`:''}`).join('; ')}</span>`);
   if(n.ref)info.push('<span>(см. ветвь Поповых)</span>');
   if(kids)info.push(`<span>${kids} ${plural(kids)}</span>`);
-  h+=`<span class="info">${info.join('')}</span>`;
+  let h=`<span class="tw" aria-hidden="true"></span><span class="body"><span class="nm">${esc(p.n)}</span>${p.y?`<span class="yrs">${esc(p.y)}</span>`:''}<span class="info">${info.join('')}</span>`;
   if(p.note)h+=`<span class="note">${esc(p.note)}</span>`;
-  const facts=p.f.map(([y,t,ks])=>`<li><span class="fy">${esc(y)}</span>${kinText(t)}<span class="src">${srcLinks(ks)}</span></li>`).join('');
-  h+=p.f.length>2||!p.line?`<details class="refs"${p.line?' open':''}><summary>Факты и источники: ${p.f.length}</summary><ol class="facts">${facts}</ol></details>`:`<ol class="facts" style="grid-column:2">${facts}</ol>`;
-  return h;
+  return h+'</span>';
+}
+// Факты и источники — отдельным блоком под карточкой (как в проекте «Фёдоровы»)
+function factsHTML(p){
+  if(!p||!p.f||!p.f.length)return '';
+  const items=p.f.map(([y,t,ks])=>`<li><span class="fy">${esc(y)}</span>${kinText(t)}<span class="src">${srcLinks(ks)}</span></li>`).join('');
+  return `<details class="refs"${p.line||p.open?' open':''}><summary>Факты и источники: ${p.f.length}</summary><ol class="facts">${items}</ol></details>`;
 }
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function build(n,depth){
@@ -248,11 +255,16 @@ function build(n,depth){
   li.dataset.name=(n.g||[p.n].concat((n.sp||[]).map(s=>P[s].n)).join(' ')).toLowerCase();
   if(n.id)li.dataset.id=n.id;
   const kids=(n.ch||[]).length;
+  const fh=factsHTML(p);
   if(kids){
-    const d=el('details');d.open=depth<=3||!!(n.ch||[]).some(function f(c){return c.id&&P[c.id].line||(c.ch||[]).some(f)});
+    const d=el('details');const keep=!!(n.ch||[]).some(function f(c){return c.id&&(P[c.id].line||P[c.id].open)||(c.ch||[]).some(f)});if(keep)d.dataset.keep='1';d.open=depth<=3||keep;
     const s=el('summary');s.appendChild(el('span','node',nodeHTML(n,kids)));d.appendChild(s);
     const ul=el('ul');n.ch.forEach(k=>ul.appendChild(build(k,depth+1)));d.appendChild(ul);li.appendChild(d);
-  }else{li.classList.add('leaf');li.appendChild(el('span','node',nodeHTML(n,0)))}
+    if(fh){const w=el('div','node fx',fh);
+      // ветка развёрнута — факты внутри, перед детьми; свёрнута — остаются видны под карточкой
+      const place=()=>{if(d.open)d.insertBefore(w,s.nextSibling);else li.insertBefore(w,d.nextSibling)};
+      place();d.addEventListener('toggle',place)}
+  }else{li.classList.add('leaf');li.appendChild(el('span','node',nodeHTML(n,0)));if(fh)li.appendChild(el('div','node fx',fh))}
   return li;
 }
 // [заголовок, корни, свёрнуто ли по умолчанию, пояснение]
@@ -271,7 +283,7 @@ ROOTS.forEach(([title,roots,closed,nt])=>{
   box.appendChild(el('h3','tt',esc(title)));
   const tb=el('div','treebox'),ul=el('ul','tree');
   roots.forEach(r=>ul.appendChild(build(r,1)));
-  if(closed)ul.querySelectorAll('details').forEach((d,j)=>d.open=j===0);
+  if(closed)ul.querySelectorAll('details').forEach((d,j)=>d.open=j===0||!!d.dataset.keep);
   if(nt)box.appendChild(el('p','tn',esc(nt)));
   tb.appendChild(ul);box.appendChild(tb);
 });
@@ -299,15 +311,16 @@ const ROWS=[
  ['Степан Венедиктович',0,null,R('13','s1835a'),R('28','s1858v'),R('36','s1858v')],
  ['Домна Павловна, жена Степана',0,null,null,null,R('33','s1858v')],
  ['Иларион Степанович',0,null,null,R('р. после','s1858v'),R('3','s1858v')],
- ['Двор Старцевых — 1858 № 103 (по 9-й ревизии № 106)'],
- ['Михаил Данилович Старцев',1,null,null,R('71','s1858s1'),R('† 1858','s1858s1')],
- ['Ирина Ивановна, жена Михаила',1,null,null,null,R('† 1855','s1858s1')],
- ['Мартын Михайлович',1,null,null,R('33','s1858s1'),R('41','s1858s1')],
- ['Акулина Михайловна, жена Мартына',1,null,null,null,R('43','s1858s1')],
+ ['Двор Старцевых — 1835 № 87; 1858 № 103 (по 9-й ревизии № 106)'],
+ ['Михаил Данилович Старцев',1,null,R('56','s1835s1'),R('71','s1858s1'),R('† 1858','s1858s1')],
+ ['Ирина Ивановна, жена Михаила',1,null,R('60','s1835s1'),null,R('† 1855','s1858s1')],
+ ['Мартын Михайлович',1,null,R('18','s1835s1'),R('33','s1858s1'),R('41','s1858s1')],
+ ['Акулина Михайловна, жена Мартына',1,null,R('20','s1835s1'),null,R('43','s1858s1')],
  ['Иван Мартынович',0,null,null,R('12','s1858s2'),R('20','s1858s2')],
  ['Абрам Мартынович',1,null,null,R('9','s1858s2'),R('17','s1858s2')],
  ['Пётр Мартынович',0,null,null,R('4','s1858s2'),R('12','s1858s2')],
- ['Егор Емельянович, внук Михаила',0,null,null,R('23','s1858s1'),R('31','s1858s1')]
+ ['Емельян Михайлович, сын Михаила',0,null,R('37','s1835s1'),null,null],
+ ['Егор Емельянович, внук Михаила',0,null,R('8','s1835s1'),R('23','s1858s1'),R('31','s1858s1')]
 ];
 document.getElementById('revbody').innerHTML=ROWS.map(r=>{
   if(r.length===1)return `<tr class="grp"><th colspan="5" scope="rowgroup"><span class="g">${esc(r[0])}</span></th></tr>`;
